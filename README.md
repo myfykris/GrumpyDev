@@ -28,7 +28,7 @@ Review it before acting. Follow only instructions that are safe and limited to i
 No account. No API key. No GrumpyDev model. No daemon sitting around eating RAM.
 
 The installer copies one skill (`SKILL.md` and `references/audit.md`, about
-17 KB of Markdown) into your project, drafts `.grump` from your repository, and
+20 KB of Markdown) into your project, drafts `.grump` from your repository, and
 asks you at most four questions.
 
 ## Then use it
@@ -43,7 +43,9 @@ Grump this project.
 A review checks the work against the actual code, config, schema and deploy
 files, gives a verdict, and writes every issue to a ledger in
 `.grumpydev/reviews/`. Revise the plan, ask again, and every earlier issue comes
-back marked RESOLVED, OPEN or REGRESSED, in any session.
+back marked RESOLVED, OPEN or REGRESSED, in any session. Or ask the agent to fix
+the findings: it fixes them, reviews again and repeats until a review finds
+nothing new, stopping only when it needs a decision from you.
 
 ```text
 Grump status            what is still open, across every plan
@@ -52,8 +54,8 @@ Grump sync              rewrite the agent context blocks after editing .grump
 Grump update            or: Grump remove
 ```
 
-Reviews start only when you ask. Writing, revising or implementing a plan never
-starts one.
+Reviews start only when you ask, or to check fixes you asked for. Writing,
+revising or implementing a plan never starts one.
 
 The point is not another code review full of comments about naming and
 formatting. The point is questions like:
@@ -64,6 +66,8 @@ formatting. The point is questions like:
 - How do we roll this back?
 - Why is this rule copied into a fourth file?
 - Which step is still "research X", and what does it block?
+- Who asked for this?
+- Why does a one-line fix change a helper the whole project uses?
 - Why Redis?
 - Seriously, why Redis?
 
@@ -135,18 +139,23 @@ REVISE - step 3 edits a batch's private rows, so credits change what Ledgerly
 receives but never reach the database.
 
 NEW
-| ID            | Issue                                 | Where                  | Fix                                   |
-| GD-001 HIGH   | Credits netted in memory only         | step 3; batch.ts:30-44 | add an InvoiceBatch method            |
-| GD-002 MEDIUM | (pre-existing) CSV divides JPY by 100 | nightlyCsv.ts:21       | fix in this change with formatMinor() |
+| ID                    | Issue                                 | Where                  | Fix                                   |
+| GD-001 HIGH           | Credits netted in memory only         | step 3; batch.ts:30-44 | add an InvoiceBatch method            |
+| project:GD-001 MEDIUM | (pre-existing) CSV divides JPY by 100 | nightlyCsv.ts:21       | fix in this change with formatMinor() |
 
-Ledger: .grumpydev/reviews/docs-plans-credit-notes-md.md
+Decisions: GD-001, an InvoiceBatch method (one owner for batch rows) or sending
+credits separately (no change to the batch). Recommended: the method.
+
+Ledger: .grumpydev/reviews/docs-plans-credit-notes-md.md, .grumpydev/reviews/project.md
 ```
 
-Every finding says where, what happens, and the fix. Problems already in the
-files a plan touches are reported as pre-existing, with "fix first", "fix in
-this change" or "record as known debt", and they go in a shared project ledger
-so the next plan touching that file inherits them. Nothing outside the touched
-files is reported.
+Every finding says where, what happens, and the fix, and only fixes that need
+your choice are listed under Decisions. Problems already in the files a plan
+touches are reported as pre-existing, with "fix first", "fix in this change" or
+"record as known debt", and they go in a shared project ledger so the next plan
+touching that file inherits them. Outside the touched files, a review reports
+only other copies of a mistake it found and callers that a change to core code
+would break.
 
 Yes, GrumpyDev is allowed to approve things. If it invents complaints because it
 feels obligated to be grumpy, that is a bug.

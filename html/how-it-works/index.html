@@ -77,12 +77,12 @@
   <div class="site-shell">
     <span class="eyebrow">Commands</span>
     <div class="mt-7 grid gap-px overflow-hidden rounded-2xl border soft-rule bg-base-content/10 lg:grid-cols-4">
-      <article class="bg-base-200 p-7"><div class="badge badge-primary badge-outline font-mono">REVIEW</div><h2 class="mt-5 text-xl font-black"><code>Grump this plan</code></h2><p class="mt-3 leading-7 text-base-content/60">Also <code>Grump &lt;file&gt;</code>, <code>Grump this diff</code> and <code>Grump this project</code>. The agent reviews, gives a verdict and updates the ledger.</p></article>
+      <article class="bg-base-200 p-7"><div class="badge badge-primary badge-outline font-mono">REVIEW</div><h2 class="mt-5 text-xl font-black"><code>Grump this plan</code></h2><p class="mt-3 leading-7 text-base-content/60">Also <code>Grump &lt;file&gt;</code>, <code>Grump this diff</code> and <code>Grump this project</code>. The agent reviews, gives a verdict and updates the ledger. Ask it to fix the findings and it fixes, reviews again and repeats until nothing new turns up, stopping only for your decisions.</p></article>
       <article class="bg-base-200 p-7"><div class="badge badge-primary badge-outline font-mono">STATUS</div><h2 class="mt-5 text-xl font-black"><code>Grump status</code></h2><p class="mt-3 leading-7 text-base-content/60">Lists every unresolved issue across all ledgers, by severity. Changes nothing.</p></article>
       <article class="bg-base-200 p-7"><div class="badge badge-primary badge-outline font-mono">ACCEPT</div><h2 class="mt-5 text-xl font-black"><code>Grump accept GD-004</code></h2><p class="mt-3 leading-7 text-base-content/60">Marks an issue accepted, with your reason, and offers to record it in <code>.grump</code> so it is not raised again.</p></article>
       <article class="bg-base-200 p-7"><div class="badge badge-primary badge-outline font-mono">SYNC</div><h2 class="mt-5 text-xl font-black"><code>Grump sync</code></h2><p class="mt-3 leading-7 text-base-content/60">After you edit <code>.grump</code> by hand, rewrites the constraints block in each agent file from it.</p></article>
     </div>
-    <p class="mt-7 rounded-2xl border soft-rule bg-base-200 p-6 leading-7 text-base-content/65">Later: <code>Grump update</code> or <code>Grump remove</code>. Update shows you the diff for each skill file and replaces them after you confirm. Remove asks before deleting <code>.grump</code> or the ledgers. Reviews only start on an explicit Grump request.</p>
+    <p class="mt-7 rounded-2xl border soft-rule bg-base-200 p-6 leading-7 text-base-content/65">Later: <code>Grump update</code> or <code>Grump remove</code>. Update shows you the diff for each skill file and replaces them after you confirm. Remove asks before deleting <code>.grump</code> or the ledgers. Reviews only start on an explicit Grump request, or to check fixes you asked for.</p>
   </div>
 </section>
 
@@ -94,10 +94,11 @@
       <p class="mt-5 text-lg leading-8 text-base-content/65">The agent reads the plan or diff, then the code, config, schema, deploy files and docs it touches. Every finding says where, what happens, and the fix.</p>
       <div class="mt-8 space-y-3">
         <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-primary">FAILURES</span><span>Claims the code contradicts, mixed versions during a deploy, retries and partial failure, units and time zones, concurrency.</span></div>
-        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-warning">OWNERS</span><span>Rules copied into several places, helpers bypassed, code reaching into another unit's internals, layers pointing the wrong way. Copies are counted.</span></div>
-        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-error">TOUCHED</span><span>Problems already in the files the work edits or uses, marked pre-existing, with fix first, fix now, or record as debt. Nothing outside those files.</span></div>
-        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-success">DEFERRED</span><span>Steps that say "research" or "TBD": answered from the repository when it can, otherwise tracked, and NEEDS INFO when they block the core of the plan.</span></div>
-        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-info">FIT</span><span>Infrastructure, complexity or time the project doesn't need, judged by what you told the agent, the plan, <code>.grump</code> and the docs. Something you said in the chat counts even if it was never written down. It never makes a real bug less serious.</span></div>
+        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-warning">OWNERS</span><span>Rules copied into several places, helpers bypassed, code reaching into another unit's internals, layers pointing the wrong way. Copies are counted. Changing code much of the project relies on needs a better reason than "it was easiest".</span></div>
+        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-error">TOUCHED</span><span>Problems already in the files the work edits or uses, marked pre-existing, with fix first, fix now, or record as debt. Outside those files, only other copies of a mistake it found and callers that a change to core code would break.</span></div>
+        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-secondary">SCOPE</span><span>Every step, file, option and dependency must be something you asked for or something your request needs. The rest is cruft, and the fix is to drop it. Something you asked for that the plan leaves out is a finding too.</span></div>
+        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-success">DEFERRED</span><span>Steps that say "research" or "TBD": settled now when the code, docs or a quick check can answer them, otherwise tracked, and NEEDS INFO when they block the core of the plan.</span></div>
+        <div class="alert border soft-rule bg-base-200"><span class="review-field-label font-mono text-info">FIT</span><span>Infrastructure, complexity or time the project doesn't need, judged by what you told the agent, the plan, <code>.grump</code> and the docs. Something you said in the chat counts even if it was never written down. Every finding and fix is checked against it before the review answers. It never makes a real bug less serious.</span></div>
       </div>
     </div>
     <div class="rounded-2xl border soft-rule bg-neutral p-7 text-neutral-content shadow-2xl sm:p-9">
@@ -106,8 +107,10 @@
         <p class="font-bold text-warning">REVISE - step 3 edits a batch's private rows, so credits change what Ledgerly receives but never reach the database.</p>
         <p class="border-t border-neutral-content/10 pt-4 font-mono text-xs text-info">NEW</p>
         <div><p class="font-bold text-error">GD-001 HIGH</p><p class="text-neutral-content/60">Where: plan step 3; src/invoices/batch.ts:30-44. commit() writes only status, so the CSV shows the gross amount while Ledgerly holds the net. Fix: add an InvoiceBatch method, or send credits separately.</p></div>
-        <div><p class="font-bold text-warning">GD-002 MEDIUM (pre-existing)</p><p class="text-neutral-content/60">Where: src/export/nightlyCsv.ts:21. Divides every amount by 100, so JPY is 100x too small. The plan edits this loop: fix it in this change with formatMinor().</p></div>
-        <div class="border-t border-neutral-content/10 pt-4 font-mono text-xs text-neutral-content/45">Ledger: .grumpydev/reviews/docs-plans-credit-notes-md.md</div>
+        <div><p class="font-bold text-warning">project:GD-001 MEDIUM (pre-existing)</p><p class="text-neutral-content/60">Where: src/export/nightlyCsv.ts:21. Divides every amount by 100, so JPY is 100x too small. The plan edits this loop: fix it in this change with formatMinor().</p></div>
+        <p class="border-t border-neutral-content/10 pt-4 font-mono text-xs text-info">DECISIONS</p>
+        <p class="text-neutral-content/60">GD-001: an InvoiceBatch method (one owner for batch rows) or sending credits separately (no change to the batch). Recommended: the method.</p>
+        <div class="border-t border-neutral-content/10 pt-4 font-mono text-xs text-neutral-content/45">Ledger: .grumpydev/reviews/docs-plans-credit-notes-md.md, .grumpydev/reviews/project.md</div>
       </div>
     </div>
   </div>
@@ -162,6 +165,7 @@ Customer invoice portal for one client.
 
 <span class="text-primary">## Boundaries</span>
 - Money rules live only in src/Money.php.
+- Core: src/Money.php (every price goes through it).
 
 <span class="text-primary">## Known debt</span>
 - src/Legacy/SoapGateway.php: no timeouts.
