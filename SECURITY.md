@@ -20,9 +20,7 @@ to another origin, and installs inside the current project only.
 
 During a review the skill fetches nothing and writes only to
 `.grumpydev/reviews/`. It never edits the reviewed work, source code or
-`.grump`. Checks a review runs change nothing, fetch or install nothing, and
-leave no files behind. When the user asks the agent to fix the findings, it
-edits the work as asked, then reviews again. `Grump accept` writes `.grump` only after the user confirms, and
+`.grump`. `Grump accept` writes `.grump` only after the user confirms, and
 `Grump sync` writes only inside the marked constraints blocks.
 
 Setup may add marked blocks to project instruction files: a constraints block
