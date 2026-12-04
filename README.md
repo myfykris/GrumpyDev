@@ -81,7 +81,7 @@ about as many real problems as GrumpyDev does.
 GrumpyDev finds more in three places: when the answer depends on what
 production actually runs, when a plan puts a rule in the wrong module, and when
 the files a plan touches already have bugs. On a plan that edited files with
-seven existing problems, Sonnet with GrumpyDev reported about six of them; the
+seven existing problems, Sonnet with GrumpyDev reported about five of them; the
 plain prompt reported about two. With production pinned to PHP 7.4 in
 `.grump`, every review caught the PHP 8 code in a diff and none suggested
 upgrading PHP. The plain prompt missed some of it and sometimes did suggest

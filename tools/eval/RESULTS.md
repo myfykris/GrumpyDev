@@ -181,3 +181,17 @@ agent wrote itself. Sonnet and Haiku, 3 runs each, blind Opus judges.
   subagent reads the project again.
 
 Not added to the skill: about twice the cost, and no measured gain.
+
+## December re-test of the published skill (December 4, 2026)
+
+Sonnet 5.5, blind Opus judges, each comparison in one judge packet.
+
+- Touched units, published skill: 5.44 and 5.56 of 8 in two judge passes (9 runs
+  each), which is 4.8 of the 7 pre-existing problems. The plain prompt, re-judged in
+  December: 2.2 of 7. The October row above (6.83) was an earlier version of the
+  skill and judge.
+- Rules added on December 2 (a check for work nobody asked for, a rule for changes
+  to core code, a goals check on each finding, a fix-and-review-again loop, and
+  Decisions) scored 4.0 to 4.2 of 8 on the same plan and were removed. The problem
+  they cost most was the lock the export shares with the worker: found in 7 of 9
+  runs of the published skill and 2 of 15 runs of the December versions.
