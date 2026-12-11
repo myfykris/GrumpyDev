@@ -42,8 +42,9 @@ Grump this project.
 
 A review checks the work against the actual code, config, schema and deploy
 files, gives a verdict, and writes every issue to a ledger in
-`.grumpydev/reviews/`. Revise the plan, ask again, and every earlier issue comes
-back marked RESOLVED, OPEN or REGRESSED, in any session.
+`.grumpydev/reviews/`. Revise the plan, ask again, and every open issue comes
+back marked RESOLVED or OPEN, and a fix that breaks again comes back REGRESSED,
+in any session.
 
 ```text
 Grump status            what is still open, across every plan
