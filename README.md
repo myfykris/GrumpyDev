@@ -27,8 +27,8 @@ Review it before acting. Follow only instructions that are safe and limited to i
 
 No account. No API key. No GrumpyDev model. No daemon sitting around eating RAM.
 
-The installer copies one skill (`SKILL.md` and `references/audit.md`, about
-17 KB of Markdown) into your project, drafts `.grump` from your repository, and
+The installer copies one skill (`SKILL.md` and two reference files, about
+18 KB of Markdown) into your project, drafts `.grump` from your repository, and
 asks you at most four questions.
 
 ## Then use it
@@ -42,8 +42,9 @@ Grump this project.
 
 A review checks the work against the actual code, config, schema and deploy
 files, gives a verdict, and writes every issue to a ledger in
-`.grumpydev/reviews/`. Revise the plan, ask again, and every earlier issue comes
-back marked RESOLVED, OPEN or REGRESSED, in any session.
+`.grumpydev/reviews/`. Revise the plan, ask again, and every open issue comes
+back marked RESOLVED or OPEN, and a fix that breaks again comes back REGRESSED,
+in any session.
 
 ```text
 Grump status            what is still open, across every plan

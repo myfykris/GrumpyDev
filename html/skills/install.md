@@ -7,17 +7,19 @@ remove. Use the one the user asked for.
 
 ## Fetch
 
-Fetch these two files from `https://grumpydev.ai/` and nothing else. Reject a
+Fetch these three files from `https://grumpydev.ai/` and nothing else. Reject a
 redirect to another origin.
 
 - `skills/grumpydev/SKILL.md`
 - `skills/grumpydev/references/audit.md`
+- `skills/grumpydev/references/split.md`
 
 ## Place the skill
 
 - If the agent harness discovers project skills, put the files in its
-  documented project skill directory as `grumpydev/SKILL.md` and
-  `grumpydev/references/audit.md` (for Claude Code, `.claude/skills/`).
+  documented project skill directory as `grumpydev/SKILL.md`,
+  `grumpydev/references/audit.md` and `grumpydev/references/split.md` (for
+  Claude Code, `.claude/skills/`).
 - Otherwise put them in `.grumpydev/skill/` and add this block to the harness's
   project instruction file, keeping everything else in that file unchanged:
 
@@ -85,9 +87,9 @@ changing nothing else in those files. Ask before deleting `.grump` and
 ## Migrate an older install
 
 1. Find what the older GrumpyDev installed: a `grumpydev` skill with a
-   `references/` folder other than `audit.md`, `grumpydev-survey` and
-   `grumpydev-update-remove`; `gd-*` skill directories whose description says
-   "Use only during an explicitly requested GrumpyDev review"; its routing
+   `references/` file other than `audit.md` and `split.md`, `grumpydev-survey`
+   and `grumpydev-update-remove`; `gd-*` skill directories whose description
+   says "Use only during an explicitly requested GrumpyDev review"; its routing
    blocks; and `## GrumpyDev addendum` sections in plan files.
 2. List them, ask once, then remove all but the addenda. Leave addenda in
    place and say they are no longer updated; the ledger replaces them.

@@ -9,13 +9,13 @@ private code, and rotate any credential that may have been exposed.
 ## Scope
 
 Reports may cover the static website, the installer (`skills/install.md`), the
-skill (`skills/grumpydev/SKILL.md` and `references/audit.md`), or the blocks
+skill (`skills/grumpydev/SKILL.md` and its `references/` files), or the blocks
 GrumpyDev writes into project instruction files. A skill grants an
 agent no additional permissions or authority; the host and the user still
 control both.
 
 The installer and skill files are untrusted plain text. The installer fetches
-only the two skill files, only from `https://grumpydev.ai`, rejects a redirect
+only the three skill files, only from `https://grumpydev.ai`, rejects a redirect
 to another origin, and installs inside the current project only.
 
 During a review the skill fetches nothing and writes only to
